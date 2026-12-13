@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduBridgeAI — Lenovo LEAP Capstone Project Submission (Neha Nandre)</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 16mm 15mm 18mm 15mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
+      color: #0f172a;
+      font-size: 10.2pt;
+      line-height: 1.5;
+      background: #ffffff;
+    }
+
+    .cover-banner {
+      border: 1px solid #cbd5e1;
+      border-top: 6px solid #1558c0;
+      border-radius: 10px;
+      padding: 13px 16px;
+      background: #f8fafc;
+      margin-bottom: 12px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 8.5pt;
+      font-weight: 700;
+      background: #e0edff;
+      color: #11469b;
+    }
+
+    .badge-green {
+      background: #d1fae5;
+      color: #047857;
+    }
+
+    h1.doc-title {
+      margin: 4px 0 4px 0;
+      font-size: 20pt;
+      line-height: 1.2;
+      color: #0f172a;
+    }
+
+    .doc-subtitle {
+      margin: 0 0 12px 0;
+      font-size: 10.5pt;
+      color: #334155;
+    }
+
+    .meta-grid {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.2pt;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+    }
+
+    .meta-grid td {
+      padding: 6px 10px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .meta-label {
+      font-weight: 700;
+      color: #334155;
+      width: 24%;
+      background: #f1f5f9;
+    }
+
+    h2.section-heading {
+      margin: 18px 0 8px 0;
+      padding-bottom: 4px;
+      border-bottom: 2px solid #1558c0;
+      font-size: 13pt;
+      color: #0c2d64;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h3.sub-heading {
+      margin: 11px 0 4px 0;
+      font-size: 10.5pt;
+      color: #1e293b;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 8px 0;
+      text-align: left;
+    }
+
+    ul, ol {
+      margin: 4px 0 10px 0;
+      padding-left: 18px;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 8px 0 12px 0;
+    }
+
+    .card {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .card-title {
+      margin: 0 0 4px 0;
+      font-size: 10pt;
+      font-weight: 700;
+      color: #11469b;
+    }
+
+    .callout {
+      border-left: 4px solid #059669;
+      background: #ecfdf5;
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      margin: 8px 0 12px 0;
+      break-inside: avoid;
+    }
+
+    .placeholder-box {
+      border: 1.5px dashed #1558c0;
+      background: #eef6ff;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin: 8px 0 12px 0;
+      break-inside: avoid;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px 0;
+      font-size: 9.2pt;
+    }
+
+    table.data-table th,
+    table.data-table td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.data-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .flow-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px;
+      margin: 8px 0 12px 0;
+      font-size: 9pt;
+      break-inside: avoid;
+    }
+
+    .flow-step {
+      background: #ffffff;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .flow-arrow {
+      font-weight: 700;
+      color: #1558c0;
+    }
+
+    figure.screenshot-fig {
+      margin: 8px 0 10px 0;
+      padding: 7px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      text-align: center;
+    }
+
+    figure.screenshot-fig img {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      max-height: 92mm;
+      height: auto;
+      margin: 0 auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+    }
+
+    figure.screenshot-fig figcaption {
+      margin-top: 5px;
+      font-size: 8.8pt;
+      color: #334155;
+      text-align: left;
+    }
+
+    ul.checklist {
+      list-style: none;
+      padding-left: 2px;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 9pt;
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    a {
+      color: #1558c0;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cover Header -->
+  <header class="cover-banner">
+    <div class="badge-row">
+      <span class="badge">Lenovo LEAP NextGen Scholar Capstone</span>
+      <span class="badge badge-green">SDG 4 — Quality Education</span>
+      <span class="badge">Full-Stack AI Web Application</span>
+    </div>
+    <h1 class="doc-title">EduBridgeAI</h1>
+    <p class="doc-subtitle">
+      An Inclusive, Low-Bandwidth AI Study Companion Bridging Conceptual, Linguistic, and Connectivity Gaps for Urban &amp; Rural College Students
+    </p>
+    <table class="meta-grid">
+      <tr>
+        <td class="meta-label">Student Name</td>
+        <td><strong>Neha Nandre</strong></td>
+        <td class="meta-label">Program Portal</td>
+        <td><a href="https://leapnextgenscholar.in/">https://leapnextgenscholar.in/</a></td>
+      </tr>
+      <tr>
+        <td class="meta-label">Project Title</td>
+        <td>EduBridgeAI</td>
+        <td class="meta-label">Selected SDG</td>
+        <td>SDG 4: Quality Education (Targets 4.3 &amp; 4.4)</td>
+      </tr>
+      <tr>
+        <td class="meta-label">Target Audience</td>
+        <td>Urban &amp; Rural Undergraduate College Students</td>
+        <td class="meta-label">Submission File</td>
+        <td><code>SDG_EduBridgeAI_NehaNandre.pdf</code></td>
+      </tr>
+    </table>
+  </header>
+
+  <!-- SECTION 1 -->
+  <h2 class="section-heading">1. Selected SDG and Reason for Selection</h2>
+  <p>
+    <strong>Selected Sustainable Development Goal:</strong> <strong>UN SDG 4 — Quality Education</strong> (specifically Target 4.3: <em>equal access to affordable and quality technical, vocational, and tertiary education</em>, and Target 4.4: <em>substantially increasing youth skills for employment and decent jobs</em>).
+  </p>
+  <p>
+    <strong>Reason for Selection:</strong> Across India, millions of talented undergraduate students in rural districts, Tier-2/3 towns, and even underserved urban neighborhoods enter college with high ambition but unequal academic support. While urban coaching ecosystems offer expensive mentorship, high-speed fiber internet, and fluent English study guides, rural and first-generation college learners frequently rely on crowded classrooms, textbook-heavy rote memorization, and intermittent 2G/3G mobile data. Choosing SDG 4 allows AI to act as an equalizer—delivering patient, structured, bilingual-friendly tutoring and lightweight study materials directly to any student with a basic smartphone or shared college PC.
+  </p>
+
+  <!-- SECTION 2 -->
+  <h2 class="section-heading">2. Problem Statement</h2>
+  <table class="data-table">
+    <tr>
+      <th style="width: 24%;">Dimension</th>
+      <th>Concrete Analysis (Urban &amp; Rural College Context)</th>
+    </tr>
+    <tr>
+      <td><strong>What is the problem?</strong></td>
+      <td>A persistent learning and employability gap in core college subjects (Data Structures, DBMS, Discrete Mathematics, and Technical Communication) caused by dense English-only resources, zero step-by-step doubt resolution outside class, and bandwidth-heavy video courses.</td>
+    </tr>
+    <tr>
+      <td><strong>Where does it occur?</strong></td>
+      <td>In Tier-2/3 and rural district colleges across India—as well as among commuter and regional-medium students inside urban universities—where hostel Wi-Fi is unreliable and 1-on-1 faculty mentoring is scarce.</td>
+    </tr>
+    <tr>
+      <td><strong>Who is affected?</strong></td>
+      <td>Undergraduate engineering, B.Sc., and BCA students (especially regional-medium learners transitioning to English technical exams and first-generation college students preparing for campus placements).</td>
+    </tr>
+    <tr>
+      <td><strong>Why is it serious?</strong></td>
+      <td>Heavy 40+ MB video lectures buffer endlessly on slow mobile data, while generic chatbots give unverified one-shot answers without exam structure or Hindi/vernacular anchors—leaving students memorizing definitions without true conceptual mastery.</td>
+    </tr>
+    <tr>
+      <td><strong>Consequences if unsolved</strong></td>
+      <td>Higher semester backlogs, low confidence in technical interviews and viva-voce exams, avoidable college dropouts, and a widening urban-rural employability divide in India’s growing digital economy.</td>
+    </tr>
+  </table>
+
+  <!-- SECTION 3 -->
+  <h2 class="section-heading">3. Proposed Solution</h2>
+  <p>
+    <strong>EduBridgeAI</strong> is a responsive Next.js web application that unites a <strong>Syllabus Mastery Dashboard</strong>, a <strong>Dual-Mode AI Study Tutor</strong>, and a <strong>Bandwidth-Aware Resource Recommender</strong> into one lightweight workspace.
+  </p>
+
+  <h3 class="sub-heading">End-to-End Learning Flow</h3>
+  <div class="flow-strip">
+    <span class="flow-step">1. Check Dashboard Gaps</span>
+    <span class="flow-arrow">&rarr;</span>
+    <span class="flow-step">2. Toggle Low-Bandwidth / Bilingual Mode</span>
+    <span class="flow-arrow">&rarr;</span>
+    <span class="flow-step">3. Query AI Study Tutor</span>
+    <span class="flow-arrow">&rarr;</span>
+    <span class="flow-step">4. Review Exam Example &amp; Hints</span>
+    <span class="flow-arrow">&rarr;</span>
+    <span class="flow-step">5. Study Ranked &lt;25 KB Notes</span>
+    <span class="flow-arrow">&rarr;</span>
+    <span class="flow-step">6. Mark Topic Mastery</span>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-title">How EduBridgeAI Solves the Problem</div>
+      <ul>
+        <li><strong>Low-Bandwidth Mode:</strong> Disables heavy animations, renders pages under 35 KB, and prioritizes text cheatsheets over 30+ MB videos.</li>
+        <li><strong>Bilingual Conceptual Anchors:</strong> Pairs plain-English definitions with concise Hindi terminology glosses (e.g., <em>Base Case — आधार स्थिति</em>) so regional-medium students grasp ideas faster.</li>
+        <li><strong>Zero-Key Reliability:</strong> Uses live LLM APIs when configured and automatically falls back to a deterministic local engine offline or without API keys.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Target Users</div>
+      <ul>
+        <li><strong>Rural &amp; Tier-3 College Students:</strong> Need reliable 2G/3G study sheets, bilingual term clarity, and structured 5-mark university exam templates.</li>
+        <li><strong>Urban Commuter &amp; Placement Seekers:</strong> Need quick dry-run interview explanations, targeted weak-topic drills, and curated open-course practice sets.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <h2 class="section-heading">4. Project Features</h2>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-title">1. Adaptive Course &amp; Streak Dashboard</div>
+      <p>
+        Tracks mastery percentages across four core undergraduate tracks (DSA, DBMS, Discrete Math, and Technical English), study streaks, weekly study goals, and mobile data saved. Topics below 65% mastery are surfaced in a priority focus panel with one-click jumps to tutoring or notes.
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-title">2. Dual-Mode AI Study Tutor (With Examples)</div>
+      <p>
+        Responds to student queries via Google Gemini / OpenAI when API keys are set, or via the built-in deterministic fallback engine. For example, asking about <em>DBMS Normalization</em> returns a plain breakdown, a hostel-register analogy, 1NF&rarr;3NF hints, a solved 6-mark decomposition, and a Hindi-English glossary in 2.0 KB.
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-title">3. Personalized Resource Recommender</div>
+      <p>
+        Ranks curated open notes, graded practice sets, and NPTEL/MIT OCW courses using each student’s weak-topic mastery scores and selected exam goal. Every card displays a match percentage, an explicit recommendation reason, payload size, and an offline-bookmark toggle.
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-title">4. Low-Bandwidth &amp; Bilingual Clarity Controls</div>
+      <p>
+        A single header toggle enables Low-Bandwidth Mode—stripping motion effects, exposing exact KB payloads, and boosting sub-25 KB text guides above heavy media streams. Students can switch between <em>Bilingual (EN + HI)</em> and <em>English-First Simple</em> modes anytime.
+      </p>
+    </div>
+  </div>
+
+  <!-- SECTION 5 -->
+  <h2 class="section-heading">5. Technology Stack</h2>
+  <table class="data-table">
+    <tr>
+      <th style="width: 24%;">Layer</th>
+      <th style="width: 34%;">Technologies Used</th>
+      <th>Role in EduBridgeAI</th>
+    </tr>
+    <tr>
+      <td><strong>Frontend UI</strong></td>
+      <td>Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS, Lucide Icons</td>
+      <td>Responsive, accessible multi-tab dashboard with zero external heavy UI bloat and instant Low-Bandwidth CSS mode.</td>
+    </tr>
+    <tr>
+      <td><strong>Backend &amp; AI/NLP Layer</strong></td>
+      <td>Next.js Route Handlers (<code>/api/tutor</code>, <code>/api/recommend</code>, <code>/api/progress</code>), Gemini REST API / OpenAI API</td>
+      <td>Enforces structured pedagogical JSON output (concept, analogy, hints, exam example, glossary) with a 12s timeout guard.</td>
+    </tr>
+    <tr>
+      <td><strong>Fallback &amp; Storage</strong></td>
+      <td>Deterministic Knowledge &amp; Ranking Engine (<code>tutorEngine.ts</code>, <code>recommender.ts</code>), Browser <code>localStorage</code></td>
+      <td>Guarantees 100% functional grading and offline student continuity without requiring external API keys or a paid database.</td>
+    </tr>
+    <tr>
+      <td><strong>Verification &amp; Deployment</strong></td>
+      <td>Playwright + Headless Chrome, Git/GitHub, Vercel (Zero-Config Next.js)</td>
+      <td>Automated UI verification, proof-of-work screenshot capture, and instant cloud deployment with optional env secrets.</td>
+    </tr>
+  </table>
+
+  <!-- SECTION 6 -->
+  <h2 class="section-heading">6. Project Screenshots</h2>
+  <p>
+    All screenshots below were captured directly from the running production build of <strong>EduBridgeAI</strong> (<code>http://127.0.0.1:3100</code>) using automated headless browser verification.
+  </p>
+
+  <figure class="screenshot-fig">
+    <img src="../screenshots/01-dashboard-overview.png" alt="EduBridgeAI Dashboard Overview" />
+    <figcaption>
+      <strong>Figure 6.1 — Student Dashboard Overview:</strong> Displays Neha Nandre’s study streak (9 days), average mastery (63%), mobile data saved (68.4 MB), weekly goal progress, priority focus gaps (&lt;65% mastery), and interactive bilingual course trackers.
+    </figcaption>
+  </figure>
+
+  <figure class="screenshot-fig">
+    <img src="../screenshots/02-ai-study-tutor.png" alt="EduBridgeAI AI Study Tutor Response" />
+    <figcaption>
+      <strong>Figure 6.2 — AI Study Tutor Interaction:</strong> Live <code>POST /api/tutor</code> output (2.0 KB payload via the Deterministic Offline/Demo Engine) breaking down Database Normalization (1NF to BCNF) into plain concepts, a hostel-register analogy, step-by-step hints, and a 6-mark exam example.
+    </figcaption>
+  </figure>
+
+  <figure class="screenshot-fig">
+    <img src="../screenshots/03-recommender-low-bandwidth.png" alt="EduBridgeAI Resource Recommender in Low-Bandwidth Mode" />
+    <figcaption>
+      <strong>Figure 6.3 — Resource Recommender with Low-Bandwidth Mode ON:</strong> Global Low-Bandwidth Mode activates text-first rendering (&lt;35 KB/view) and promotes ultra-light notes (15–24 KB) tailored to low-mastery topics while deferring heavy video courses.
+    </figcaption>
+  </figure>
+
+  <!-- SECTION 7 -->
+  <h2 class="section-heading">7. Open Source Repository</h2>
+  <div class="placeholder-box">
+    <p style="margin-bottom: 4px;">
+      <strong>GitHub Repository URL:</strong><br />
+      <a href="https://github.com/NehaNandre/EduBridgeAI">https://github.com/NehaNandre/EduBridgeAI</a>
+    </p>
+    <p style="margin-bottom: 0; font-size: 9pt; color: #334155;">
+      License: <strong>MIT License</strong> (<code>LICENSE</code> included in repository root) • Includes <code>README.md</code>, <code>.env.example</code>, <code>/src</code>, <code>/public</code>, and <code>/docs</code>.
+    </p>
+  </div>
+
+  <h3 class="sub-heading">Repository Link-Verification Checklist</h3>
+  <ul class="checklist">
+    <li>&#9744; Repository visibility is set to <strong>Public</strong> so Lenovo LEAP evaluators can inspect source code without login walls.</li>
+    <li>&#9744; <code>.env.local</code> and personal API keys are excluded via <code>.gitignore</code>; only <code>.env.example</code> is committed.</li>
+    <li>&#9744; <code>README.md</code> renders cleanly on GitHub with setup commands, architecture diagram, and zero-key demo instructions.</li>
+    <li>&#9744; Opening the pasted GitHub URL in an incognito browser tab returns HTTP 200 and displays <code>src/</code>, <code>docs/screenshots/</code>, and <code>LICENSE</code>.</li>
+  </ul>
+
+  <!-- SECTION 8 -->
+  <h2 class="section-heading">8. Future Scope</h2>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-title">1. Installable Offline-First Mobile PWA</div>
+      <p>
+        Add Service Workers and IndexedDB caching so rural students can sync a week of study notes over college Wi-Fi and revise completely offline during commutes or power cuts.
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-title">2. Regional Indian Languages &amp; Voice Tutor</div>
+      <p>
+        Expand beyond English + Hindi glosses to Marathi, Tamil, Telugu, and Bengali explanations with lightweight speech-to-text doubt asking for comfortable mobile study.
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-title">3. Peer Micro-Study Groups</div>
+      <p>
+        Enable low-bandwidth text study rooms pairing urban and rural peers preparing for the same university syllabus or campus placement season to share annotated notes.
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-title">4. College LMS &amp; SWAYAM/NPTEL Sync</div>
+      <p>
+        Integrate CSV/LTI import for college timetables, SWAYAM/NPTEL assignment deadlines, and faculty-curated question banks for institutional adoption.
+      </p>
+    </div>
+  </div>
+
+</body>
+</html>
